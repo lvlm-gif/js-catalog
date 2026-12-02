@@ -109,3 +109,8 @@ searchInput.addEventListener("input", searchProducts);
 window.onload = () => {
   filterProduct("Todos");
 };
+//Clear search and show all products
+document.getElementById("clear-search").addEventListener("click", () => {
+  document.getElementById("search-input").value = "";
+  filterProduct("Todos");
+});
