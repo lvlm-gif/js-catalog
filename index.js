@@ -82,24 +82,28 @@ function filterProduct(value) {
     }
   });
 }
-//Search button click
-document.getElementById("search").addEventListener("click", () => {
-  //initializations
-  let searchInput = document.getElementById("search-input").value;
+//Search products
+const searchInput = document.getElementById("search-input");
+
+function searchProducts() {
+  let searchValue = searchInput.value.trim().toUpperCase();
   let elements = document.querySelectorAll(".product-name");
   let cards = document.querySelectorAll(".card");
-  //loop through all elements
+
   elements.forEach((element, index) => {
-    //check if text includes the search value
-    if (element.innerText.includes(searchInput.toUpperCase())) {
-      //display matching card
+    if (element.innerText.includes(searchValue)) {
       cards[index].classList.remove("hide");
     } else {
-      //hide others
       cards[index].classList.add("hide");
     }
   });
-});
+}
+
+//Search by button click
+document.getElementById("search").addEventListener("click", searchProducts);
+
+//Search automatically while typing
+searchInput.addEventListener("input", searchProducts);
 
 //Initially display all products
 window.onload = () => {
